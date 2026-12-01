@@ -1,0 +1,110 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+
+const updated = '1 de diciembre de 2026'
+const sections = [
+  {
+    title: '1. Responsable y ámbito de aplicación',
+    paragraphs: [
+      'El responsable del tratamiento para la gestión de esta integración es Ander Fernández (AnderData). Puedes contactar en ander.fernandez.gonzalbo@gmail.com.',
+      'Esta política se refiere a la aplicación ChatwootApp y a los canales de atención de Instagram y Facebook Messenger conectados a una instalación de Chatwoot administrada por AnderData. Cuando un cliente o empresa utiliza un espacio independiente para gestionar sus propios mensajes, esa empresa puede ser responsable de sus conversaciones y AnderData actuar como encargado del tratamiento conforme al acuerdo correspondiente.'
+    ],
+  },
+  {
+    title: '2. Datos que podemos tratar',
+    paragraphs: [
+      'Según el canal, las autorizaciones concedidas y los mensajes enviados, podemos tratar identificadores de cuenta y de conversación, nombre de usuario o perfil público disponible, contenido de mensajes directos, archivos adjuntos, marcas temporales, estado de las conversaciones e información necesaria para asignarlas y responderlas.',
+      'También se procesan identificadores de páginas o cuentas profesionales y credenciales técnicas de autorización proporcionadas por Meta para mantener la conexión. No solicitamos contraseñas de Facebook o Instagram a través de Chatwoot.',
+      'No utilizamos esta integración para acceder a mensajes privados ajenos a las cuentas que han autorizado expresamente su conexión.'
+    ],
+  },
+  {
+    title: '3. Finalidades y bases jurídicas',
+    paragraphs: [
+      'Usamos los datos para recibir, organizar, atender y responder mensajes de personas que contactan a través de las cuentas profesionales conectadas; gestionar solicitudes; mantener la seguridad y el funcionamiento del servicio; y resolver incidencias técnicas.',
+      'Las bases jurídicas pueden ser el interés legítimo en responder comunicaciones iniciadas por los usuarios, la ejecución de medidas precontractuales o de una relación contractual y, cuando proceda, el cumplimiento de obligaciones legales. Si una finalidad exigiera consentimiento, se solicitará de forma específica.'
+    ],
+  },
+  {
+    title: '4. Plataformas y destinatarios',
+    paragraphs: [
+      'La integración utiliza las APIs de Meta Platforms para Instagram y Messenger y el software Chatwoot para gestionar conversaciones. La infraestructura puede utilizar servicios de alojamiento, base de datos, correo y protección de acceso, incluido Cloudflare, en la medida necesaria para prestar el servicio.',
+      'El acceso a las conversaciones se limita a las personas autorizadas en cada espacio de trabajo. No vendemos datos personales. Solo compartimos información cuando es necesario para prestar el servicio, atender obligaciones legales o actuar siguiendo instrucciones del responsable correspondiente.'
+    ],
+  },
+  {
+    title: '5. Conservación y seguridad',
+    paragraphs: [
+      'Conservamos los datos durante el tiempo necesario para gestionar las conversaciones, mantener el servicio y atender obligaciones legales o reclamaciones. Los plazos concretos dependen del tipo de conversación, el canal y las instrucciones de cada organización responsable.',
+      'Aplicamos medidas de control de acceso, autenticación, permisos por espacio de trabajo, cifrado cuando corresponde y procedimientos de respaldo y mantenimiento. Ninguna medida técnica elimina por completo los riesgos de seguridad.'
+    ],
+  },
+  {
+    title: '6. Transferencias internacionales',
+    paragraphs: [
+      'La utilización de Meta y de otros proveedores tecnológicos puede implicar tratamiento de datos fuera del Espacio Económico Europeo. Cuando resulte aplicable, dichas transferencias deberán contar con los mecanismos y garantías previstos en la normativa de protección de datos.'
+    ],
+  },
+  {
+    title: '7. Derechos de las personas',
+    paragraphs: [
+      'Puedes solicitar acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad cuando proceda, escribiendo a ander.fernandez.gonzalbo@gmail.com. Para localizar la conversación, indica el canal y la cuenta con la que contactaste; evita incluir contraseñas u otros datos innecesarios.',
+      'Si has contactado con una empresa que utiliza este servicio, puede ser necesario remitir tu solicitud a esa empresa como responsable del tratamiento. También puedes presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).'
+    ],
+  },
+  {
+    title: '8. Eliminación de datos y desconexión de cuentas',
+    paragraphs: [
+      'Para solicitar la eliminación de información asociada a una conversación o a la conexión de una cuenta de Instagram o Facebook, escribe a ander.fernandez.gonzalbo@gmail.com con el asunto «Eliminación de datos — Chatwoot». Indica la cuenta o página afectada y un medio razonable para verificar que estás autorizado a solicitarlo.',
+      'Revisaremos la solicitud, verificaremos la identidad o legitimación cuando sea necesario y eliminaremos o anonimizaremos los datos que corresponda, salvo cuando exista una obligación legal o una razón legítima para conservarlos. La desconexión de una cuenta de Meta puede requerir también revocar sus permisos en la configuración de Facebook o Instagram.',
+      'Esta dirección sirve igualmente para consultas sobre privacidad y para ejercer derechos relacionados con el servicio.'
+    ],
+  },
+  {
+    title: '9. Cambios en la política',
+    paragraphs: [
+      'Podemos actualizar esta política si cambian las funcionalidades, los proveedores o los requisitos legales. Publicaremos aquí la versión vigente y su fecha de actualización.'
+    ],
+  },
+]
+---
+
+<BaseLayout title="Política de privacidad de Chatwoot — AnderData" description="Información sobre privacidad, mensajería de Instagram y Facebook Messenger, derechos y eliminación de datos en la integración Chatwoot de AnderData.">
+  <article class="privacy-page">
+    <header class="privacy-hero">
+      <a class="privacy-back" href="/">← Volver a AnderData</a>
+      <p class="privacy-eyebrow">ANDERDATA / CHATWOOT / PRIVACIDAD</p>
+      <h1>Política de privacidad de Chatwoot</h1>
+      <p class="privacy-intro">Cómo tratamos los datos cuando se conectan cuentas profesionales de Instagram y páginas de Facebook Messenger con la plataforma de atención de AnderData.</p>
+      <p class="privacy-date">Última actualización: {updated}</p>
+    </header>
+    <div class="privacy-body">
+      {sections.map((section) => (
+        <section>
+          <h2>{section.title}</h2>
+          {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </section>
+      ))}
+    </div>
+    <footer class="privacy-footer">
+      <p>¿Tienes dudas o quieres solicitar la eliminación de tus datos?</p>
+      <a href="mailto:ander.fernandez.gonzalbo@gmail.com?subject=Privacidad%20Chatwoot%20AnderData">Contactar sobre privacidad ↗</a>
+    </footer>
+  </article>
+</BaseLayout>
+
+<style>
+  .privacy-page { max-width: 860px; margin: 0 auto; padding: clamp(2rem, 5vw, 5rem) 1.5rem 6rem; }
+  .privacy-hero { padding-bottom: 2rem; border-bottom: 1px solid rgba(100, 116, 139, .25); }
+  .privacy-back { display: inline-block; margin-bottom: 3rem; text-decoration: none; font-size: .9rem; }
+  .privacy-eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.12; letter-spacing: -.035em; margin: 1rem 0 1.4rem; }
+  .privacy-intro { font-size: clamp(1.05rem, 2vw, 1.25rem); line-height: 1.7; max-width: 690px; }
+  .privacy-date { margin-top: 1.5rem; opacity: .68; font-size: .85rem; }
+  .privacy-body { display: grid; gap: 2.2rem; margin-top: 3rem; }
+  .privacy-body h2 { font-size: 1.25rem; letter-spacing: -.015em; margin: 0 0 .85rem; }
+  .privacy-body p { line-height: 1.8; margin: .65rem 0; overflow-wrap: anywhere; }
+  .privacy-footer { margin-top: 4rem; padding: 1.5rem; border: 1px solid rgba(100, 116, 139, .28); border-radius: 1rem; }
+  .privacy-footer p { margin: 0 0 .8rem; }
+  .privacy-footer a { font-weight: 700; text-underline-offset: .2em; }
+</style>
