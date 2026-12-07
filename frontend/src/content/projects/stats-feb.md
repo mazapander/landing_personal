@@ -1,10 +1,10 @@
 ---
-title: StatsFEB
+title: Bost
 description: "Analítica de baloncesto FEB con un histórico de partidos y jugadores, fichas interactivas en desarrollo y comparativas de jornada."
 status: En desarrollo
 featured: true
-updatedAt: "2026-11-25"
-updateSummary: "He reforzado el cruce de jugadores entre fuentes FEB. Estoy desarrollando fichas interactivas de jugador, fichas de scouting e informes de jornada."
+updatedAt: "2026-12-07"
+updateSummary: "StatsFEB evoluciona a Bost: informes de jornada, previas y un flujo de generación y revisión de contenido deportivo en desarrollo."
 stack:
   - Python
   - SQL
@@ -53,3 +53,7 @@ Estoy trabajando en una ficha más visual que permite explorar el tiro por zonas
 ## Scouting e informes de jornada
 
 Estoy preparando fichas de scouting y probando un formato de informe que arranca por la jornada completa. El prototipo de Segunda FEB compara los partidos entre sí, la jornada con las anteriores y a cada equipo con su propio rendimiento habitual. A partir de ahí, el informe entra en los partidos y actuaciones que más se salieron de lo habitual.
+
+## Nueva etapa: Bost
+
+StatsFEB adopta la identidad Bost. Estoy generando informes y probando previas de partidos a partir del histórico deportivo. El siguiente reto es conectar la generación de contenido con su revisión y publicación en redes sociales. La automatización de extremo a extremo sigue en fase de estabilización.
