@@ -1,0 +1,26 @@
+---
+const features = [
+  { title: 'Calendario de equipo', detail: 'Consulta los entrenamientos y partidos de la semana en una sola agenda.', icon: 'M4 5h16v15H4z M8 3v4m8-4v4M4 10h16' },
+  { title: 'Control de asistencia', detail: 'Pasa lista en la pista y revisa quién participó en cada sesión.', icon: 'M3 19v-2a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v2 M12 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0 M15 10l2 2 4-5' },
+  { title: 'Carga y bienestar', detail: 'Cruza el esfuerzo percibido de cada sesión con el descanso, la energía y las molestias del jugador.', icon: 'M2 12h5l3-7 4 14 3-7h5' },
+  { title: 'Scouting con vídeo', detail: 'Comenta una acción del rival en el segundo exacto para que el cuerpo técnico pueda revisarla.', icon: 'M3 5h18v14H3z M10 9l5 3-5 3z' },
+  { title: 'Pizarra y libro de jugadas', detail: 'Dibuja movimientos paso a paso, anímalos y guarda las jugadas y ejercicios del equipo.', icon: 'M3 4h18v16H3z M7 15c4 0 3-6 9-6m-2-2 2 2-2 2' },
+  { title: 'Comunicados a familias', detail: 'Envía un aviso a los equipos que elijas para que llegue a sus familias, jugadores y staff.', icon: 'M3 4h18v12H9l-5 4v-4H3z M7 8h10M7 12h6' },
+]
+---
+<ul class="feature-list" aria-label="Funciones principales de Hazi">
+  {features.map(({ title, detail, icon }) => (
+    <li>
+      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d={icon} /></svg></span>
+      <div><h3>{title}</h3><p>{detail}</p></div>
+    </li>
+  ))}
+</ul>
+<style>
+  .feature-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem; list-style:none; margin:0; padding:0; }
+  li { display:flex; align-items:flex-start; gap:.9rem; padding:1.15rem; border:1px solid #d6e0d9; border-radius:.9rem; background:white; }
+  .icon { display:grid; place-items:center; flex:0 0 2.4rem; height:2.4rem; border-radius:.7rem; color:var(--lime); background:var(--navy); }
+  svg { width:1.4rem; height:1.4rem; }
+  h3 { font-size:1.05rem; line-height:1.25; margin:0 0 .4rem; }
+  p { color:#40516a; line-height:1.5; font-size:.94rem; margin:0; }
+</style>

@@ -1,6 +1,7 @@
 ---
 import { getEntry } from 'astro:content'
 import { Image } from 'astro:assets'
+import HaziFeatures from '@/components/Products/HaziFeatures.astro'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 
 const demo = 'https://democanteras.anderdata.es/'
@@ -13,11 +14,6 @@ const sessions = [
   { day: 'MAR', time: '18:00', title: 'Entrenamiento', detail: 'Junior · Pista central' },
   { day: 'JUE', time: '18:30', title: 'Sesión táctica', detail: 'Junior · Media pista' },
   { day: 'SÁB', time: '12:00', title: 'Partido de liga', detail: 'Junior · Pabellón municipal' },
-]
-const modules = [
-  ['Planifica la semana', 'Reúne entrenamientos y partidos en el calendario del equipo. Consulta qué sesión toca y pasa lista desde la pista.'],
-  ['Sigue la carga', 'Revisa el esfuerzo percibido y las molestias que comunica cada jugador. Llega al siguiente entrenamiento con ese contexto.'],
-  ['Prepara el partido', 'Comenta una acción en el segundo exacto del vídeo del rival. Dibuja la respuesta en la pizarra y guarda la jugada para el equipo.'],
 ]
 ---
 <BaseLayout title="Hazi · La cantera conectada | AnderData" description="Calendario, asistencia, seguimiento de carga y scouting para clubes de baloncesto. Explora la demo de Hazi y habla con Ander." image="/products/hazi/banner.webp">
@@ -39,12 +35,14 @@ const modules = [
       </div>
     </section>
     <section class="wrap features" aria-labelledby="features-title">
-      <h2 id="features-title">A pie de pista</h2>
-      <div class="columns">{modules.map(([title, detail]) => <section><h3>{title}</h3><p>{detail}</p></section>)}</div>
+      <h2 id="features-title">Hazi por dentro</h2>
+      <div class:list={['showcase', { 'with-video': videos.length > 0 }]}>
+        {videos.length > 0 && <video controls playsinline preload="metadata" aria-label="Teaser de Hazi">{videos.map(src => <source src={src} />)}</video>}
+        <HaziFeatures />
+      </div>
     </section>
-    {(videos.length > 0 || gallery.length > 0) && <section class="wrap tour" aria-labelledby="tour-title">
-      <h2 id="tour-title">Hazi por dentro</h2>
-      {videos.length > 0 && <video controls playsinline preload="metadata" aria-label="Presentación de Hazi">{videos.map(src => <source src={src} />)}</video>}
+    {gallery.length > 0 && <section class="wrap tour" aria-labelledby="tour-title">
+      <h2 id="tour-title">Capturas de la aplicación</h2>
       {gallery.map(item => <figure><Image src={item.src} alt={item.alt} loading="lazy" />{item.caption && <figcaption>{item.caption}</figcaption>}</figure>)}
     </section>}
     <section id="contacto-hazi"><div class="wrap closing">
@@ -84,18 +82,22 @@ const modules = [
   .date b { font-size:.94rem; }
   .features { padding-block:clamp(3rem,6vw,5rem); }
   .tour { padding-bottom:3rem; }
-  .tour video,.tour img { display:block; max-width:100%; height:auto; margin:1rem auto; }
+  .tour img { display:block; max-width:100%; height:auto; margin:1rem auto; }
   .tour h2,.features h2,.closing h2 { font-size:clamp(2rem,4vw,3rem); letter-spacing:-.055em; line-height:1.1; }
-  .columns { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin-top:2rem; }
-  .columns section { border-top:3px solid var(--navy); padding-top:1rem; }
-  h3 { font-size:1.28rem; margin-bottom:.55rem; }
+  .showcase { margin-top:1.75rem; }
+  .with-video { display:grid; grid-template-columns:min(15.75rem,36svh) minmax(0,1fr); align-items:center; gap:clamp(1.25rem,3.5vw,3rem); }
+  .showcase video { display:block; width:min(15.75rem,36svh,100%); aspect-ratio:9/16; object-fit:contain; background:#051a45; border-radius:.9rem; box-shadow:0 .7rem 2rem #051a4520; }
+  @media(max-width:760px) {
+    .with-video { grid-template-columns:minmax(0,1fr); }
+    .showcase video { justify-self:center; width:min(13.5rem,36svh,100%); }
+  }
   #contacto-hazi { background:#e9f6d8; scroll-margin-top:5rem; }
   .closing { padding-block:3rem; justify-content:space-between; gap:2rem; }
   .closing p { margin-top:.8rem; }
   .contact { flex-direction:column; gap:.6rem; flex-shrink:0; }
   .contact .button { background:var(--navy); color:white; }
   @media(max-width:760px) {
-    .split,.columns { grid-template-columns:1fr; }
+    .split { grid-template-columns:1fr; }
     .closing { align-items:flex-start; flex-direction:column; }
     .wrap { width:calc(100% - 2.5rem); }
   }
