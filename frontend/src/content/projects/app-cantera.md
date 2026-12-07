@@ -1,4 +1,5 @@
 ---
+
 title: "Hazi"
 seoTitle: "Hazi: gestión de equipos, scouting y pizarra de baloncesto"
 description: "Una app para coordinar equipos de baloncesto, preparar el scouting del rival y dibujar jugadas y ejercicios."
@@ -18,6 +19,8 @@ stack:
   - PostgreSQL
   - Docker
   - Keycloak
+media:
+  logo: { src: "/products/hazi/logo.webp", alt: "Hazi" }
 visual:
   label: De la preparación al seguimiento del equipo
   nodes: [Calendario, Asistencia, Scouting, Pizarra]
@@ -43,6 +46,8 @@ facts:
   - value: "Multi-rol"
     label: acceso por equipo
 ---
+
+[Descubre Hazi y solicita una demo para tu club](/products/hazi/).
 
 ## El problema
 
