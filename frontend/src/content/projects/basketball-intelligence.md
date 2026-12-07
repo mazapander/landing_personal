@@ -17,7 +17,7 @@ visual:
   tone: violet
 architecture:
   - title: Structured data
-    description: StatsFEB construye histórico y contexto sobre partidos, jugadores y competiciones.
+    description: Bost construye histórico y contexto sobre partidos, jugadores y competiciones.
   - title: Labelled video
     description: El etiquetador convierte partidos completos en acciones y segmentos temporales revisables.
   - title: Computer vision
@@ -30,15 +30,15 @@ capabilities:
 updatedAt: "2026-10-29"
 updateSummary: "El foco pasa al etiquetado de partidos, generación de recortes y exploración de detección automática de acciones."
 facts:
-- value: StatsFEB
+- value: Bost
   label: datos de competición
 - value: Video Tagger
   label: acciones y clips
 - value: Motion Lab
   label: visión por computador
 milestones:
-- title: Datos e informes de StatsFEB
-  description: Captura, modelo de datos e informes descritos en la historia de StatsFEB.
+- title: Datos e informes de Bost
+  description: Captura, modelo de datos e informes descritos en la historia de Bost.
   status: done
   evidence:
     label: Ver el caso documentado
@@ -61,7 +61,7 @@ evidence:
   caption: Piezas documentadas del laboratorio. Su integración de extremo a extremo es un próximo
     hito.
   steps:
-  - title: StatsFEB
+  - title: Bost
     detail: Partidos, jugadores y boxscores
   - title: Video Tagger
     detail: Acciones y segmentos temporales
@@ -95,7 +95,7 @@ Basketball Intelligence organiza ese problema en tres piezas: datos de competici
 
 ## Estado actual y resultado
 
-El laboratorio reúne StatsFEB para histórico y análisis, Basketball Video Tagger para acciones y clips, y Motion Lab para experimentar con visión por computador. Las piezas tienen recorridos propios; el próximo entregable compartido conecta una pregunta de partido con su clip y revisión.
+El laboratorio reúne Bost para histórico y análisis, Basketball Video Tagger para acciones y clips, y Motion Lab para experimentar con visión por computador. Las piezas tienen recorridos propios; el próximo entregable compartido conecta una pregunta de partido con su clip y revisión.
 
 ## Por qué construir un ecosistema
 
@@ -105,7 +105,7 @@ Las herramientas avanzan de forma independiente. La integración entre datos, cl
 
 ## Cómo funciona: tres capas de contexto
 
-1. **Datos estructurados.** [StatsFEB](/proyectos/stats-feb/) trabaja la ingesta, el histórico y los boxscores de competiciones FEB. Es la capa que organiza partidos, jugadores y competiciones.
+1. **Datos estructurados.** [Bost](/proyectos/stats-feb/) trabaja la ingesta, el histórico y los boxscores de competiciones FEB. Es la capa que organiza partidos, jugadores y competiciones.
 2. **Vídeo etiquetado.** [Basketball Video Tagger](/proyectos/basketball-video-tagger/) registra acciones y segmentos temporales. Convierte un partido completo en ejemplos localizables y revisables.
 3. **Visión por computador.** Motion Lab explora detección y medición a partir de vídeo. Su papel es experimentar con reconocimiento automático y contrastarlo con observación humana.
 

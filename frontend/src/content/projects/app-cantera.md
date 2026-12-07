@@ -1,6 +1,7 @@
 ---
-title: "Hazi · App Cantera"
-seoTitle: "App Cantera: gestión de equipos, scouting y pizarra de baloncesto"
+
+title: "Hazi"
+seoTitle: "Hazi: gestión de equipos, scouting y pizarra de baloncesto"
 description: "Una app para coordinar equipos de baloncesto, preparar el scouting del rival y dibujar jugadas y ejercicios."
 status: "Demo pública · En pruebas con clubes"
 featured: true
@@ -9,8 +10,8 @@ links:
   - label: "Entrar en la demo pública"
     url: "https://democanteras.anderdata.es/"
 draft: false
-updatedAt: "2026-11-26"
-updateSummary: "Ya se puede probar App Cantera en una demo pública: equipos, calendario, asistencia, seguimiento, scouting con vídeo y pizarra táctica."
+updatedAt: "2026-12-07"
+updateSummary: "Hazi es la nueva identidad de App Cantera. Continúa la evolución de la pizarra táctica y el playbook, con una demo pública para explorar los módulos disponibles."
 stack:
   - React
   - TypeScript
@@ -63,3 +64,7 @@ La app sigue evolucionando y ya la están probando varios clubes. También hay u
 ## Prueba la demo
 
 Entra en **[democanteras.anderdata.es](https://democanteras.anderdata.es/)** y descubre cómo se conectan la organización del equipo, los entrenamientos y la preparación de partidos. Si entrenas o trabajas en un club, me interesa especialmente saber qué te resulta útil y qué mejorarías.
+
+## Nueva etapa: Hazi
+
+Hazi es el nuevo nombre del proyecto. Estoy ampliando la pizarra con movimientos animados, secuencias y una biblioteca de jugadas con playbook imprimible. Estas mejoras están en desarrollo y pendientes de validación funcional en la demo.
