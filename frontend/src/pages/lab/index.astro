@@ -16,6 +16,12 @@ const items = labItems(await getCollection('projects')) as LabItem[]
       <nav class="page-context" aria-label="Explorar el Lab"><a href="/proyectos/">Casos de estudio <span aria-hidden="true">→</span></a><a href="/ideas/">Ideas <span aria-hidden="true">→</span></a></nav>
     </header>
     <section class="lab-grid" aria-label="Productos públicos">
+      <article>
+        <p class="practice-eyebrow">Comparador · vista preliminar</p>
+        <h2>AI Value Monitor</h2>
+        <p>Compara planes de IA, consulta precios y límites, y calcula cuánto valor te aporta tu suscripción.</p>
+        <a href="/lab/ai-benchmark/" data-track-event="demo_open" data-track-location="lab" data-track-project="ai-value-monitor">Comparar planes <span aria-hidden="true">→</span></a>
+      </article>
       {items.map((item) => <article>
         <p class="practice-eyebrow">{item.status}</p>
         <h2>{item.title}</h2>

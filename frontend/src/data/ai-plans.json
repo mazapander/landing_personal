@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-23",
+  "status": "draft",
+  "plans": [
+    {"id":"chatgpt-plus","provider":"OpenAI","name":"ChatGPT Plus","price":20,"currency":"USD","market":"US reference","billing":"monthly","tax":"unknown","features":["Chat","Coding","Image generation","Research"],"limits":"Shared allowance varies by task and model; no fixed task capacity verified","source":"https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus","quality":null},
+    {"id":"chatgpt-pro100","provider":"OpenAI","name":"ChatGPT Pro 100","price":100,"currency":"USD","market":"US reference","billing":"monthly","tax":"unknown","features":["Chat","Coding","Image generation","Research"],"limits":"Weekly allowance shared between ChatGPT and Codex; exact comparable task capacity not verified","source":"https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers","quality":null},
+    {"id":"claude-pro","provider":"Anthropic","name":"Claude Pro","price":20,"currency":"USD","market":"US reference","billing":"monthly","tax":"varies","features":["Chat","Coding","Research"],"limits":"Session and weekly usage constraints; exact comparable capacity not verified","source":"https://support.claude.com/en/articles/8325606-what-is-the-pro-plan","quality":null},
+    {"id":"claude-max","provider":"Anthropic","name":"Claude Max","price":100,"currency":"USD","market":"US reference","billing":"monthly","tax":"excluded","features":["Chat","Coding","Research"],"limits":"Starting tier; relative usage multiplier, not equivalent to tasks","source":"https://claude.com/pricing","quality":null},
+    {"id":"google-ai-pro","provider":"Google","name":"Google AI Pro","price":null,"currency":"EUR","market":"Spain","billing":"monthly","tax":"unknown","features":["Chat","Storage","Productivity"],"limits":"Limits depend on plan and feature; current local price not confirmed","source":"https://one.google.com/intl/es_es/about/google-ai-plans/","quality":null},
+    {"id":"perplexity-pro","provider":"Perplexity","name":"Perplexity Pro","price":17,"currency":"USD","market":"US reference","billing":"annual_monthly_equivalent","tax":"unknown","features":["Research","Chat"],"limits":"Annual-billing monthly equivalent as displayed, not monthly subscription price; variable quotas","source":"https://www.perplexity.ai/pro","quality":null},
+    {"id":"mistral-vibe-pro","provider":"Mistral","name":"Mistral Vibe Pro","price":14.99,"currency":"USD","market":"US reference","billing":"monthly","tax":"excluded","features":["Chat","Coding"],"limits":"Fair usage policy; no comparable task capacity verified","source":"https://mistral.ai/products/vibe/","quality":null},
+    {"id":"supergrok","provider":"xAI","name":"SuperGrok","price":30,"currency":"USD","market":"US reference","billing":"monthly","tax":"unknown","features":["Chat","Research","Image generation"],"limits":"Higher rate limits; exact comparable task capacity not verified","source":"https://x.ai/pricing","quality":null}
+  ]
+}
