@@ -3,14 +3,12 @@ const pathname = Astro.url.pathname
 const isHome = pathname === '/'
 const links = [
   ['Proyectos', '/proyectos/'],
-  ['Lab', '/lab/'],
   ['Ideas', '/ideas/'],
   ['Sobre mí', '/sobre-mi/'],
 ]
 
 const isCurrent = (label: string) => {
-  if (label === 'Proyectos') return pathname.startsWith('/proyectos') || pathname.startsWith('/automations') || pathname.startsWith('/como-trabajo')
-  if (label === 'Lab') return pathname.startsWith('/lab')
+  if (label === 'Proyectos') return pathname.startsWith('/proyectos') || pathname.startsWith('/lab') || pathname.startsWith('/automations') || pathname.startsWith('/como-trabajo')
   if (label === 'Ideas') return pathname.startsWith('/ideas') || pathname.startsWith('/notas')
   if (label === 'Sobre mí') return pathname.startsWith('/sobre-mi')
   return false
