@@ -219,3 +219,16 @@ test('los cuatro pilares exponen hitos, diagramas, metadatos y OG reales', () =>
   assert.match(home, /<source[^>]*type="image\/avif"/)
   assert.match(home, /<source[^>]*type="image\/webp"/)
 })
+
+
+test('AI Value Monitor preliminar ofrece catálogo, calculadora y noindex', () => {
+  const page = html('/lab/ai-benchmark/')
+  assert.match(page, /AI Value Monitor/)
+  assert.match(page, /ChatGPT Plus/)
+  assert.match(page, /Claude Pro/)
+  assert.match(page, /id="net-value"/)
+  assert.match(page, /noindex,follow/)
+  assert.match(html('/lab/'), /href="\/lab\/ai-benchmark\/"/)
+  assert.match(html('/proyectos/'), /href="\/lab\/ai-benchmark\/"/)
+  assert.doesNotMatch(fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8'), /lab\/ai-benchmark/)
+})

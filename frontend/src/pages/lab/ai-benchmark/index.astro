@@ -1,0 +1,105 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import catalog from '@/data/ai-plans.json'
+const providers = [...new Set(catalog.plans.map(p => p.provider))]
+const capabilities = [...new Set(catalog.plans.flatMap(p => p.features))].sort()
+const quotaUnits: Record<string,string> = { elevencreative_credit:'créditos ElevenCreative', dreamina_credit:'créditos Dreamina', runway_credit:'créditos Runway', USD_api_credit:'USD de crédito API', usage_multiplier:'× cuota base', usage_allowance:'cuota de uso', image_request:'solicitudes de imagen' }
+const quotaPeriods: Record<string,string> = { month:'/ mes', day:'/ día', one_time:'(único)', variable:'' }
+const apiLabels: Record<string,string> = { unknown:'API: por verificar', plan_restricted:'API: depende del plan y endpoint', separate:'API: facturación separada', included_credit:'API: crédito incluido', included_quota:'API: cuota incluida', not_included:'API propia no incluida' }
+const prices = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2 })
+const reviewed = new Date(catalog.reviewed_at + 'T00:00:00Z').toLocaleDateString('es-ES',{timeZone:'UTC'})
+const draft = catalog.status !== 'approved'
+---
+<BaseLayout title="Comparador de planes de IA | AnderData Lab" description="Compara suscripciones de IA, consulta precios y límites, y calcula cuánto valor te aporta cada herramienta." noindex={draft}>
+  <div class="monitor">
+    <nav class="crumb"><a href="/lab/">Lab</a> / Comparador de IA</nav>
+    <header class="monitor-hero">
+      <div>
+        <p class="eyebrow">AI Value Monitor</p>
+        <h1>¿Qué IA merece tu suscripción?</h1>
+        <p>Compara lo que incluye cada plan y calcula el valor de tu uso real. Sin confundir el precio de una suscripción con el de una API.</p>
+      </div>
+      <aside><span>Proveedores registrados</span><strong>{providers.length}</strong><span>Planes · {catalog.plans.length}</span><small>Fuentes revisadas: {reviewed}</small></aside>
+    </header>
+    {draft && <p class="notice">Vista preliminar. Los precios son referencias de las fuentes indicadas, no precios finales en España. El ranking de calidad está pendiente de pruebas comparables.</p>}
+    <section aria-labelledby="compare">
+      <div class="section-head"><div><h2 id="compare">Planes y herramientas de IA</h2><p>Precios, capacidades, cuotas y acceso a API. Las unidades no son intercambiables.</p></div><p id="count" aria-live="polite">{catalog.plans.length} planes</p></div>
+      <div class="filters">
+        <label>Proveedor<select id="provider"><option value="">Todos</option>{providers.map(p=><option value={p}>{p}</option>)}</select></label>
+        <label>Capacidad<select id="capability"><option value="">Todas</option>{capabilities.map(p=><option value={p}>{p}</option>)}</select></label>
+        <label>Facturación<select id="billing"><option value="">Todas</option><option value="monthly">Mensual</option><option value="annual_monthly_equivalent">Equivalente anual</option></select></label>
+      </div>
+      <div class="plan-grid" id="plans">
+        {catalog.plans.map(p=><article class="plan" data-provider={p.provider} data-features={p.features.join('|')} data-billing={p.billing}>
+          <div class="plan-top"><span class="eyebrow">{p.provider}</span><span class="pending">Sin puntuación aún</span></div>
+          <h3>{p.name}</h3>
+          <p class="price">{p.price === null ? 'Por verificar' : prices.format(p.price) + ' ' + p.currency}<small>{p.price !== null && (p.billing === 'monthly' ? ' / mes' : ' / mes, pago anual')}</small></p>
+          <p class="context">{p.market === 'Spain' ? 'España' : 'Referencia EE. UU.'} · {p.tax==='excluded'?'sin impuestos':p.tax==='varies'?'impuestos según región':'impuestos no confirmados'}</p>
+          <div class="chips">{p.features.map(f=><span>{f}</span>)}</div>
+          <div class="quota"><strong>Cuota declarada</strong>{p.quotas.map(q=><div>{q.amount===null ? 'No publicada' : prices.format(q.amount)} {quotaUnits[q.unit] || q.unit} {quotaPeriods[q.period]} {q.kind==='estimated'?'(estimado)':''}<small>{q.note}</small></div>)}</div>
+          <p class="limit">{p.limits}</p>
+          <div class="api"><strong>{apiLabels[p.api_access.access]}</strong><small>{p.api_access.notes}</small><a href={p.api_access.source} target="_blank" rel="noopener noreferrer">Documentación API ↗</a></div>
+          {'price_source' in p && p.price_source && <a href={p.price_source} target="_blank" rel="noopener noreferrer">Fuente de precio ↗</a>}
+          <a href={p.source} target="_blank" rel="noopener noreferrer" data-track-event="ai_plan_source" data-track-project={p.id}>Fuente oficial ↗</a>
+        </article>)}
+      </div>
+      <p id="empty" hidden>No hay planes que coincidan con estos filtros.</p>
+    </section>
+    <section class="rates" aria-labelledby="rate-title"><div class="section-head"><div><h2 id="rate-title">Tarifas y consumo por unidad</h2><p>No se comparan tokens, caracteres, minutos y créditos entre sí.</p></div></div>
+      <div class="plan-grid">{catalog.api_rates.map(r=><article class="plan"><strong>{r.product}</strong><p>{prices.format(r.price)} {r.currency}</p><small>{r.unit.replaceAll('_',' ')}</small><a href={r.source} target="_blank" rel="noopener noreferrer">Fuente API ↗</a></article>)}</div>
+      <h3>Consumo de créditos de creación</h3><div class="plan-grid">{catalog.consumption_rates.map(r=><article class="plan"><strong>{r.capability}</strong><p>{prices.format(r.amount)} créditos / {r.unit.replaceAll('_',' ')} {r.kind==='estimated'?'(estimado)':''}</p><small>{r.product}</small><a href={r.source} target="_blank" rel="noopener noreferrer">Fuente ↗</a></article>)}</div>
+    </section>
+    <section class="calculator" aria-labelledby="roi">
+      <div><p class="eyebrow">Calculadora de uso</p><h2 id="roi">¿Cuánto te devuelve al mes?</h2><p>Escenario personal, no un benchmark. Incluye tiempo de revisión de todas las tareas. Introduce el coste completo en euros, con impuestos y extras.</p>
+        <div class="calc-fields">
+          <label>Cuota y extras al mes (€)<input id="price" type="number" min="0" max="100000" value="20" step="0.01"/></label>
+          <label>Tareas mensuales<input id="tasks" type="number" min="0" max="100000" value="80"/></label>
+          <label>Tareas resueltas (%)<input id="success" type="number" min="0" max="100" value="75"/></label>
+          <label>Minutos ahorrados por éxito<input id="minutes" type="number" min="0" max="10000" value="10"/></label>
+          <label>Revisión por intento (min)<input id="review" type="number" min="0" max="10000" value="2"/></label>
+          <label>Valor de tu hora (€)<input id="hour" type="number" min="0" max="100000" value="25"/></label>
+        </div>
+      </div>
+      <div class="results" aria-live="polite">
+        <span>Valor mensual estimado</span><strong id="net-value">—</strong>
+        <div><span>Horas netas</span><b id="net-hours">—</b></div>
+        <div><span>Coste por tarea útil</span><b id="per-task">—</b></div>
+        <small>El tiempo ahorrado no se traduce necesariamente en ingresos. Los valores son tus supuestos y no se envían a ningún servidor.</small>
+      </div>
+    </section>
+    <section class="method"><h2>Cómo construiremos el ranking</h2><p>Mediremos tareas reales por perfil de uso, con un conjunto de pruebas versionado, aciertos, latencia, retrabajo y coste efectivo. No asignaremos puntuación sin muestra suficiente y condiciones comparables.</p><div class="method-grid"><article><h3>Suscripciones</h3><p>Cuota, uso, límites y herramientas incluidas.</p></article><article><h3>API</h3><p>Coste por carga de trabajo, éxito y latencia. Próxima fase.</p></article><article><h3>Modelos locales</h3><p>Hardware, energía y rendimiento. Próxima fase.</p></article></div></section>
+  </div>
+</BaseLayout>
+<script>
+  const select = (id: string) => document.getElementById(id) as HTMLSelectElement | null
+  const filter = () => {
+    let count = 0
+    document.querySelectorAll<HTMLElement>('.plan').forEach(p => {
+      const provider=select('provider')?.value || ''
+      const capability=select('capability')?.value || ''
+      const billing=select('billing')?.value || ''
+      const visible=(!provider || p.dataset.provider===provider) && (!capability || (p.dataset.features||'').split('|').includes(capability)) && (!billing || p.dataset.billing===billing)
+      p.hidden=!visible
+      if(visible) count++
+    })
+    const label=document.getElementById('count'); if(label) label.textContent=count+' planes'
+    const empty=document.getElementById('empty'); if(empty) empty.hidden=count!==0
+  }
+  ;['provider','capability','billing'].forEach(id=>select(id)?.addEventListener('change',filter))
+  const ids=['price','tasks','success','minutes','review','hour']
+  const money = new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'})
+  const decimals = new Intl.NumberFormat('es-ES',{maximumFractionDigits:1})
+  const update = () => {
+    const inputs=ids.map(id=>document.getElementById(id) as HTMLInputElement)
+    const valid=inputs.every(i=>i && i.value!=='' && i.checkValidity() && Number.isFinite(i.valueAsNumber))
+    const [price,tasks,success,minutes,review,hour]=inputs.map(i=>i?.valueAsNumber ?? 0)
+    const useful=tasks*success/100, hours=(useful*minutes-tasks*review)/60
+    const values: Record<string,string>={'net-value':valid?money.format(hours*hour-price):'—','net-hours':valid?decimals.format(hours)+' h':'—','per-task':valid&&useful>0?money.format(price/useful):'—'}
+    for(const [id,value] of Object.entries(values)){const node=document.getElementById(id);if(node) node.textContent=value}
+  }
+  ids.forEach(id=>document.getElementById(id)?.addEventListener('input',update))
+  update()
+</script>
+<style>
+  .monitor{width:var(--page-width);margin:0 auto;padding:2rem 0 5rem}.crumb{font-size:.85rem;color:var(--color-text-secondary);margin:1rem 0 2rem}.monitor-hero{display:grid;grid-template-columns:1fr 240px;gap:2rem;align-items:end;padding:2rem 0;border-bottom:1px solid var(--color-border)}.monitor-hero h1{font-size:clamp(2.5rem,5vw,5.2rem);line-height:1.04;letter-spacing:-.05em;max-width:820px}.monitor-hero p:not(.eyebrow){max-width:720px;color:var(--color-text-secondary);font-size:1.15rem;margin:1.4rem 0 0}.eyebrow{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--color-accent)}.monitor-hero aside{background:var(--brand-ink);color:var(--color-on-ink);border-radius:var(--radius-lg);padding:1.4rem;display:grid;gap:.45rem}.monitor-hero aside strong{font-size:3.4rem;line-height:1}.monitor-hero aside span,.monitor-hero aside small{font-size:.85rem;color:var(--color-on-ink-muted)}.notice{margin:1.5rem 0;padding:1rem;border-left:3px solid var(--color-signal);background:var(--color-accent-soft);font-size:.92rem}.section-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin:3rem 0 1rem}.section-head h2,.calculator h2,.method h2{font-size:clamp(1.7rem,3vw,2.7rem);letter-spacing:-.04em}.section-head p,.method p,.calculator p{color:var(--color-text-secondary)}.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.3rem 0}.filters label,.calc-fields label{display:grid;gap:.45rem;font-size:.84rem;font-weight:600}.filters select,.calc-fields input{width:100%;border:1px solid var(--color-border);border-radius:6px;padding:.7rem;background:var(--color-surface);color:var(--color-text-primary);font:inherit}.plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.plan{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:1.25rem;display:flex;flex-direction:column;gap:.6rem}.plan[hidden]{display:none}.plan-top{display:flex;justify-content:space-between;gap:.4rem;align-items:start}.pending{font-size:.72rem;color:var(--color-text-secondary)}.plan h3{font-size:1.4rem;letter-spacing:-.03em}.price{font-size:1.9rem;font-weight:700;letter-spacing:-.08em;line-height:1.15}.price small{font-size:.75rem;letter-spacing:0;font-weight:400}.context,.limit{font-size:.84rem;color:var(--color-text-secondary)}.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}.chips span{background:var(--color-bg-secondary);padding:.25rem .5rem;border-radius:4px;font-size:.73rem}.plan a{margin-top:auto;color:var(--color-accent);font-weight:600;font-size:.9rem}.calculator{margin:3.5rem 0;display:grid;grid-template-columns:1.5fr 1fr;gap:2rem;padding:1.8rem;border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface)}.calc-fields{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.4rem}.results{background:var(--brand-ink);color:var(--color-on-ink);border-radius:var(--radius-lg);padding:1.5rem;display:grid;align-content:center;gap:1rem}.results strong{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.05em}.results div{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--color-border-ink);padding-top:.8rem}.results span,.results small{color:var(--color-on-ink-muted);font-size:.85rem}.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}.method-grid article{border-top:1px solid var(--color-border);padding-top:1rem}.method-grid h3{font-size:1.1rem;margin-bottom:.3rem}@media(max-width:850px){.plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.calculator{grid-template-columns:1fr}}@media(max-width:550px){.monitor-hero,.filters,.plan-grid,.method-grid,.calc-fields{grid-template-columns:1fr}.monitor-hero aside{grid-template-columns:1fr 1fr}.section-head{align-items:start}.calculator{padding:1rem}}
+.quota,.api{display:grid;gap:.3rem;border-top:1px solid var(--color-border);padding-top:.65rem;font-size:.84rem}.quota small,.api small{display:block;color:var(--color-text-secondary);font-size:.77rem}.api a{font-size:.8rem}.rates h3{margin:1.5rem 0 .7rem}</style>
