@@ -3,13 +3,1240 @@
   "reviewed_at": "2026-12-23",
   "status": "draft",
   "plans": [
-    {"id":"chatgpt-plus","provider":"OpenAI","name":"ChatGPT Plus","price":20,"currency":"USD","market":"US reference","billing":"monthly","tax":"unknown","features":["Chat","Coding","Image generation","Research"],"limits":"Shared allowance varies by task and model; no fixed task capacity verified","source":"https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus","quality":null},
-    {"id":"chatgpt-pro100","provider":"OpenAI","name":"ChatGPT Pro 100","price":100,"currency":"USD","market":"US reference","billing":"monthly","tax":"unknown","features":["Chat","Coding","Image generation","Research"],"limits":"Weekly allowance shared between ChatGPT and Codex; exact comparable task capacity not verified","source":"https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers","quality":null},
-    {"id":"claude-pro","provider":"Anthropic","name":"Claude Pro","price":20,"currency":"USD","market":"US reference","billing":"monthly","tax":"varies","features":["Chat","Coding","Research"],"limits":"Session and weekly usage constraints; exact comparable capacity not verified","source":"https://support.claude.com/en/articles/8325606-what-is-the-pro-plan","quality":null},
-    {"id":"claude-max","provider":"Anthropic","name":"Claude Max","price":100,"currency":"USD","market":"US reference","billing":"monthly","tax":"excluded","features":["Chat","Coding","Research"],"limits":"Starting tier; relative usage multiplier, not equivalent to tasks","source":"https://claude.com/pricing","quality":null},
-    {"id":"google-ai-pro","provider":"Google","name":"Google AI Pro","price":null,"currency":"EUR","market":"Spain","billing":"monthly","tax":"unknown","features":["Chat","Storage","Productivity"],"limits":"Limits depend on plan and feature; current local price not confirmed","source":"https://one.google.com/intl/es_es/about/google-ai-plans/","quality":null},
-    {"id":"perplexity-pro","provider":"Perplexity","name":"Perplexity Pro","price":17,"currency":"USD","market":"US reference","billing":"annual_monthly_equivalent","tax":"unknown","features":["Research","Chat"],"limits":"Annual-billing monthly equivalent as displayed, not monthly subscription price; variable quotas","source":"https://www.perplexity.ai/pro","quality":null},
-    {"id":"mistral-vibe-pro","provider":"Mistral","name":"Mistral Vibe Pro","price":14.99,"currency":"USD","market":"US reference","billing":"monthly","tax":"excluded","features":["Chat","Coding"],"limits":"Fair usage policy; no comparable task capacity verified","source":"https://mistral.ai/products/vibe/","quality":null},
-    {"id":"supergrok","provider":"xAI","name":"SuperGrok","price":30,"currency":"USD","market":"US reference","billing":"monthly","tax":"unknown","features":["Chat","Research","Image generation"],"limits":"Higher rate limits; exact comparable task capacity not verified","source":"https://x.ai/pricing","quality":null}
+    {
+      "id": "chatgpt-plus",
+      "provider": "OpenAI",
+      "name": "ChatGPT Plus",
+      "price": 20,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "unknown",
+      "features": [
+        "Chat",
+        "Coding",
+        "Image generation",
+        "Research"
+      ],
+      "limits": "Shared allowance varies by task and model; no fixed task capacity verified",
+      "source": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": null,
+          "unit": "usage_allowance",
+          "period": "variable",
+          "kind": "undisclosed",
+          "note": "No se conoce una cifra fija verificable."
+        }
+      ],
+      "api_access": {
+        "access": "unknown",
+        "source": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+        "notes": "Relación entre la suscripción y la API pendiente de comprobar; no presupone créditos incluidos.",
+        "tested": false
+      }
+    },
+    {
+      "id": "chatgpt-pro100",
+      "provider": "OpenAI",
+      "name": "ChatGPT Pro 100",
+      "price": 100,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "unknown",
+      "features": [
+        "Chat",
+        "Coding",
+        "Image generation",
+        "Research"
+      ],
+      "limits": "Weekly allowance shared between ChatGPT and Codex; exact comparable task capacity not verified",
+      "source": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": null,
+          "unit": "usage_allowance",
+          "period": "variable",
+          "kind": "undisclosed",
+          "note": "No se conoce una cifra fija verificable."
+        }
+      ],
+      "api_access": {
+        "access": "unknown",
+        "source": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+        "notes": "Relación entre la suscripción y la API pendiente de comprobar; no presupone créditos incluidos.",
+        "tested": false
+      }
+    },
+    {
+      "id": "claude-pro",
+      "provider": "Anthropic",
+      "name": "Claude Pro",
+      "price": 20,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "varies",
+      "features": [
+        "Chat",
+        "Coding",
+        "Research"
+      ],
+      "limits": "Session and weekly usage constraints; exact comparable capacity not verified",
+      "source": "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": null,
+          "unit": "usage_allowance",
+          "period": "variable",
+          "kind": "undisclosed",
+          "note": "No se conoce una cifra fija verificable."
+        }
+      ],
+      "api_access": {
+        "access": "unknown",
+        "source": "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan",
+        "notes": "Relación entre la suscripción y la API pendiente de comprobar; no presupone créditos incluidos.",
+        "tested": false
+      }
+    },
+    {
+      "id": "claude-max",
+      "provider": "Anthropic",
+      "name": "Claude Max",
+      "price": 100,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "excluded",
+      "features": [
+        "Chat",
+        "Coding",
+        "Research"
+      ],
+      "limits": "Starting tier; relative usage multiplier, not equivalent to tasks",
+      "source": "https://claude.com/pricing",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": null,
+          "unit": "usage_allowance",
+          "period": "variable",
+          "kind": "undisclosed",
+          "note": "No se conoce una cifra fija verificable."
+        }
+      ],
+      "api_access": {
+        "access": "unknown",
+        "source": "https://claude.com/pricing",
+        "notes": "Relación entre la suscripción y la API pendiente de comprobar; no presupone créditos incluidos.",
+        "tested": false
+      }
+    },
+    {
+      "id": "google-ai-pro",
+      "provider": "Google",
+      "name": "Google AI Pro",
+      "price": null,
+      "currency": "EUR",
+      "market": "Spain",
+      "billing": "monthly",
+      "tax": "unknown",
+      "features": [
+        "Chat",
+        "Storage",
+        "Productivity"
+      ],
+      "limits": "Limits depend on plan and feature; current local price not confirmed",
+      "source": "https://one.google.com/intl/es_es/about/google-ai-plans/",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": null,
+          "unit": "usage_allowance",
+          "period": "variable",
+          "kind": "undisclosed",
+          "note": "No se conoce una cifra fija verificable."
+        }
+      ],
+      "api_access": {
+        "access": "unknown",
+        "source": "https://one.google.com/intl/es_es/about/google-ai-plans/",
+        "notes": "Relación entre la suscripción y la API pendiente de comprobar; no presupone créditos incluidos.",
+        "tested": false
+      }
+    },
+    {
+      "id": "perplexity-pro",
+      "provider": "Perplexity",
+      "name": "Perplexity Pro",
+      "price": 17,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "annual_monthly_equivalent",
+      "tax": "unknown",
+      "features": [
+        "Research",
+        "Chat"
+      ],
+      "limits": "Annual-billing monthly equivalent as displayed, not monthly subscription price; variable quotas",
+      "source": "https://www.perplexity.ai/pro",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": null,
+          "unit": "usage_allowance",
+          "period": "variable",
+          "kind": "undisclosed",
+          "note": "No se conoce una cifra fija verificable."
+        }
+      ],
+      "api_access": {
+        "access": "unknown",
+        "source": "https://www.perplexity.ai/pro",
+        "notes": "Relación entre la suscripción y la API pendiente de comprobar; no presupone créditos incluidos.",
+        "tested": false
+      }
+    },
+    {
+      "id": "mistral-vibe-pro",
+      "provider": "Mistral",
+      "name": "Mistral Vibe Pro",
+      "price": 14.99,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "excluded",
+      "features": [
+        "Chat",
+        "Coding"
+      ],
+      "limits": "Fair usage policy; no comparable task capacity verified",
+      "source": "https://mistral.ai/products/vibe/",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": null,
+          "unit": "usage_allowance",
+          "period": "variable",
+          "kind": "undisclosed",
+          "note": "No se conoce una cifra fija verificable."
+        }
+      ],
+      "api_access": {
+        "access": "unknown",
+        "source": "https://mistral.ai/products/vibe/",
+        "notes": "Relación entre la suscripción y la API pendiente de comprobar; no presupone créditos incluidos.",
+        "tested": false
+      }
+    },
+    {
+      "id": "supergrok",
+      "provider": "xAI",
+      "name": "SuperGrok",
+      "price": 30,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "unknown",
+      "features": [
+        "Chat",
+        "Research",
+        "Image generation"
+      ],
+      "limits": "Higher rate limits; exact comparable task capacity not verified",
+      "source": "https://x.ai/pricing",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": null,
+          "unit": "usage_allowance",
+          "period": "variable",
+          "kind": "undisclosed",
+          "note": "No se conoce una cifra fija verificable."
+        }
+      ],
+      "api_access": {
+        "access": "unknown",
+        "source": "https://x.ai/pricing",
+        "notes": "Relación entre la suscripción y la API pendiente de comprobar; no presupone créditos incluidos.",
+        "tested": false
+      }
+    },
+    {
+      "id": "elevencreative-free",
+      "provider": "ElevenLabs",
+      "name": "ElevenCreative Free",
+      "price": 0,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "unknown",
+      "features": [
+        "Text to speech",
+        "Speech to text",
+        "Music",
+        "Sound effects",
+        "Image generation"
+      ],
+      "limits": "Créditos compartidos; gasto según producto, modelo y configuración. Vídeo no incluido; tres imágenes al día.",
+      "source": "https://elevenlabs.io/es/pricing",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": 10000,
+          "unit": "elevencreative_credit",
+          "period": "month",
+          "kind": "exact",
+          "note": "Bolsa compartida; no equivale a tokens de texto."
+        },
+        {
+          "amount": 3,
+          "unit": "image_request",
+          "period": "day",
+          "kind": "exact",
+          "note": ""
+        }
+      ],
+      "api_access": {
+        "access": "plan_restricted",
+        "source": "https://elevenlabs.io/docs/overview/capabilities/image-video",
+        "notes": "La API visual requiere Pro o superior; existen endpoints de audio con condiciones propias; verificar bolsa y tarifa de ElevenAPI.",
+        "tested": false
+      }
+    },
+    {
+      "id": "elevencreative-starter",
+      "provider": "ElevenLabs",
+      "name": "ElevenCreative Starter",
+      "price": 6,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "unknown",
+      "features": [
+        "Text to speech",
+        "Speech to text",
+        "Music",
+        "Sound effects",
+        "Image generation",
+        "Video generation",
+        "Dubbing",
+        "Voice cloning"
+      ],
+      "limits": "Créditos compartidos; gasto según producto, modelo y configuración. Vídeo disponible en la aplicación.",
+      "source": "https://elevenlabs.io/es/pricing",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": 30000,
+          "unit": "elevencreative_credit",
+          "period": "month",
+          "kind": "exact",
+          "note": "Bolsa compartida; no equivale a tokens de texto."
+        }
+      ],
+      "api_access": {
+        "access": "plan_restricted",
+        "source": "https://elevenlabs.io/docs/overview/capabilities/image-video",
+        "notes": "La API visual requiere Pro o superior; existen endpoints de audio con condiciones propias; verificar bolsa y tarifa de ElevenAPI.",
+        "tested": false
+      }
+    },
+    {
+      "id": "elevencreative-creator",
+      "provider": "ElevenLabs",
+      "name": "ElevenCreative Creator",
+      "price": 22,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "unknown",
+      "features": [
+        "Text to speech",
+        "Speech to text",
+        "Music",
+        "Sound effects",
+        "Image generation",
+        "Video generation",
+        "Dubbing",
+        "Voice cloning"
+      ],
+      "limits": "Créditos compartidos; gasto según producto, modelo y configuración. Vídeo disponible en la aplicación.",
+      "source": "https://elevenlabs.io/es/pricing",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": 121000,
+          "unit": "elevencreative_credit",
+          "period": "month",
+          "kind": "exact",
+          "note": "Bolsa compartida; no equivale a tokens de texto."
+        }
+      ],
+      "api_access": {
+        "access": "plan_restricted",
+        "source": "https://elevenlabs.io/docs/overview/capabilities/image-video",
+        "notes": "La API visual requiere Pro o superior; existen endpoints de audio con condiciones propias; verificar bolsa y tarifa de ElevenAPI.",
+        "tested": false
+      }
+    },
+    {
+      "id": "elevencreative-pro",
+      "provider": "ElevenLabs",
+      "name": "ElevenCreative Pro",
+      "price": 99,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "unknown",
+      "features": [
+        "Text to speech",
+        "Speech to text",
+        "Music",
+        "Sound effects",
+        "Image generation",
+        "Video generation",
+        "Dubbing",
+        "Voice cloning"
+      ],
+      "limits": "Créditos compartidos; gasto según producto, modelo y configuración. Vídeo disponible en la aplicación.",
+      "source": "https://elevenlabs.io/es/pricing",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": 600000,
+          "unit": "elevencreative_credit",
+          "period": "month",
+          "kind": "exact",
+          "note": "Bolsa compartida; no equivale a tokens de texto."
+        }
+      ],
+      "api_access": {
+        "access": "plan_restricted",
+        "source": "https://elevenlabs.io/docs/overview/capabilities/image-video",
+        "notes": "API visual Pro o superior; tarifas y compatibilidad por modelo; separar ElevenAPI y ElevenCreative.",
+        "tested": false
+      }
+    },
+    {
+      "id": "elevencreative-scale",
+      "provider": "ElevenLabs",
+      "name": "ElevenCreative Scale",
+      "price": 299,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "unknown",
+      "features": [
+        "Text to speech",
+        "Speech to text",
+        "Music",
+        "Sound effects",
+        "Image generation",
+        "Video generation",
+        "Dubbing",
+        "Voice cloning"
+      ],
+      "limits": "Créditos compartidos; gasto según producto, modelo y configuración. Vídeo disponible en la aplicación.",
+      "source": "https://elevenlabs.io/es/pricing",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": 1800000,
+          "unit": "elevencreative_credit",
+          "period": "month",
+          "kind": "exact",
+          "note": "Bolsa compartida; no equivale a tokens de texto."
+        }
+      ],
+      "api_access": {
+        "access": "plan_restricted",
+        "source": "https://elevenlabs.io/docs/overview/capabilities/image-video",
+        "notes": "API visual Pro o superior; tarifas y compatibilidad por modelo; separar ElevenAPI y ElevenCreative.",
+        "tested": false
+      }
+    },
+    {
+      "id": "elevencreative-business",
+      "provider": "ElevenLabs",
+      "name": "ElevenCreative Business",
+      "price": 990,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "unknown",
+      "features": [
+        "Text to speech",
+        "Speech to text",
+        "Music",
+        "Sound effects",
+        "Image generation",
+        "Video generation",
+        "Dubbing",
+        "Voice cloning"
+      ],
+      "limits": "Créditos compartidos; gasto según producto, modelo y configuración. Vídeo disponible en la aplicación.",
+      "source": "https://elevenlabs.io/es/pricing",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": 6000000,
+          "unit": "elevencreative_credit",
+          "period": "month",
+          "kind": "exact",
+          "note": "Bolsa compartida; no equivale a tokens de texto."
+        }
+      ],
+      "api_access": {
+        "access": "plan_restricted",
+        "source": "https://elevenlabs.io/docs/overview/capabilities/image-video",
+        "notes": "API visual Pro o superior; tarifas y compatibilidad por modelo; separar ElevenAPI y ElevenCreative.",
+        "tested": false
+      }
+    },
+    {
+      "id": "dreamina-free",
+      "provider": "Dreamina",
+      "name": "Dreamina Free",
+      "price": 0,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "unknown",
+      "features": [
+        "Image generation",
+        "Video generation",
+        "Avatar",
+        "Image editing"
+      ],
+      "limits": "Referencia de renovación US de 17/11/2026; crédito varía por resolución, modelo y duración. No confundir promociones con renovación.",
+      "source": "https://dreamina.capcut.com/pricing/dreamina-price",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": null,
+          "unit": "dreamina_credit",
+          "period": "month",
+          "kind": "undisclosed",
+          "note": ""
+        }
+      ],
+      "api_access": {
+        "access": "separate",
+        "source": "https://docs.byteplus.com/en/docs/ModelArk/model-pricing?redirect=1",
+        "notes": "Seedance se ofrece mediante BytePlus ModelArk; no se ha verificado que la cuota Dreamina web sea utilizable allí.",
+        "tested": false
+      },
+      "source_as_of": "2026-11-17"
+    },
+    {
+      "id": "dreamina-basic",
+      "provider": "Dreamina",
+      "name": "Dreamina Basic",
+      "price": 15,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "unknown",
+      "features": [
+        "Image generation",
+        "Video generation",
+        "Avatar",
+        "Image editing"
+      ],
+      "limits": "Referencia de renovación US de 17/11/2026; crédito varía por resolución, modelo y duración. No confundir promociones con renovación.",
+      "source": "https://dreamina.capcut.com/pricing/dreamina-price",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": 1575,
+          "unit": "dreamina_credit",
+          "period": "month",
+          "kind": "exact",
+          "note": ""
+        }
+      ],
+      "api_access": {
+        "access": "separate",
+        "source": "https://docs.byteplus.com/en/docs/ModelArk/model-pricing?redirect=1",
+        "notes": "Seedance se ofrece mediante BytePlus ModelArk; no se ha verificado que la cuota Dreamina web sea utilizable allí.",
+        "tested": false
+      },
+      "source_as_of": "2026-11-17"
+    },
+    {
+      "id": "dreamina-standard",
+      "provider": "Dreamina",
+      "name": "Dreamina Standard",
+      "price": 36,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "unknown",
+      "features": [
+        "Image generation",
+        "Video generation",
+        "Avatar",
+        "Image editing"
+      ],
+      "limits": "Referencia de renovación US de 17/11/2026; crédito varía por resolución, modelo y duración. No confundir promociones con renovación.",
+      "source": "https://dreamina.capcut.com/pricing/dreamina-price",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": 3885,
+          "unit": "dreamina_credit",
+          "period": "month",
+          "kind": "exact",
+          "note": ""
+        }
+      ],
+      "api_access": {
+        "access": "separate",
+        "source": "https://docs.byteplus.com/en/docs/ModelArk/model-pricing?redirect=1",
+        "notes": "Seedance se ofrece mediante BytePlus ModelArk; no se ha verificado que la cuota Dreamina web sea utilizable allí.",
+        "tested": false
+      },
+      "source_as_of": "2026-11-17"
+    },
+    {
+      "id": "dreamina-advanced",
+      "provider": "Dreamina",
+      "name": "Dreamina Advanced",
+      "price": 79,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "unknown",
+      "features": [
+        "Image generation",
+        "Video generation",
+        "Avatar",
+        "Image editing"
+      ],
+      "limits": "Referencia de renovación US de 17/11/2026; crédito varía por resolución, modelo y duración. No confundir promociones con renovación.",
+      "source": "https://dreamina.capcut.com/pricing/dreamina-price",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": 8645,
+          "unit": "dreamina_credit",
+          "period": "month",
+          "kind": "exact",
+          "note": ""
+        }
+      ],
+      "api_access": {
+        "access": "separate",
+        "source": "https://docs.byteplus.com/en/docs/ModelArk/model-pricing?redirect=1",
+        "notes": "Seedance se ofrece mediante BytePlus ModelArk; no se ha verificado que la cuota Dreamina web sea utilizable allí.",
+        "tested": false
+      },
+      "source_as_of": "2026-11-17"
+    },
+    {
+      "id": "dreamina-advanced-17600",
+      "provider": "Dreamina",
+      "name": "Dreamina Advanced (17.600)",
+      "price": 159,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "unknown",
+      "features": [
+        "Image generation",
+        "Video generation",
+        "Avatar",
+        "Image editing"
+      ],
+      "limits": "Referencia de renovación US de 17/11/2026; crédito varía por resolución, modelo y duración. No confundir promociones con renovación.",
+      "source": "https://dreamina.capcut.com/pricing/dreamina-price",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": 17600,
+          "unit": "dreamina_credit",
+          "period": "month",
+          "kind": "exact",
+          "note": ""
+        }
+      ],
+      "api_access": {
+        "access": "separate",
+        "source": "https://docs.byteplus.com/en/docs/ModelArk/model-pricing?redirect=1",
+        "notes": "Seedance se ofrece mediante BytePlus ModelArk; no se ha verificado que la cuota Dreamina web sea utilizable allí.",
+        "tested": false
+      },
+      "source_as_of": "2026-11-17"
+    },
+    {
+      "id": "dreamina-ultra",
+      "provider": "Dreamina",
+      "name": "Dreamina Ultra",
+      "price": 520,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "unknown",
+      "features": [
+        "Image generation",
+        "Video generation",
+        "Avatar",
+        "Image editing"
+      ],
+      "limits": "Referencia de renovación US de 17/11/2026; crédito varía por resolución, modelo y duración. No confundir promociones con renovación.",
+      "source": "https://dreamina.capcut.com/pricing/dreamina-price",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": 59000,
+          "unit": "dreamina_credit",
+          "period": "month",
+          "kind": "exact",
+          "note": ""
+        }
+      ],
+      "api_access": {
+        "access": "separate",
+        "source": "https://docs.byteplus.com/en/docs/ModelArk/model-pricing?redirect=1",
+        "notes": "Seedance se ofrece mediante BytePlus ModelArk; no se ha verificado que la cuota Dreamina web sea utilizable allí.",
+        "tested": false
+      },
+      "source_as_of": "2026-11-17"
+    },
+    {
+      "id": "lumo-free",
+      "provider": "Proton",
+      "name": "Lumo Free",
+      "price": 0,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "unknown",
+      "features": [
+        "Chat",
+        "Privacy",
+        "Image generation",
+        "Productivity"
+      ],
+      "limits": "Cuota de uso variable; la longitud y archivos alteran consumo. No equivale a tokens mensuales.",
+      "source": "https://proton.me/lumo/pricing",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": null,
+          "unit": "usage_multiplier",
+          "period": "variable",
+          "kind": "undisclosed",
+          "note": "Uso limitado"
+        }
+      ],
+      "api_access": {
+        "access": "not_included",
+        "source": "https://proton.me/lumo/api",
+        "notes": "La API propia de Lumo no va incluida en este plan.",
+        "tested": false
+      }
+    },
+    {
+      "id": "lumo-basic",
+      "provider": "Proton",
+      "name": "Lumo Basic",
+      "price": 9.99,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "annual_monthly_equivalent",
+      "tax": "unknown",
+      "features": [
+        "Chat",
+        "Privacy",
+        "Image generation",
+        "Productivity"
+      ],
+      "limits": "Cuota de uso variable; la longitud y archivos alteran consumo. No equivale a tokens mensuales.",
+      "source": "https://proton.me/lumo/pricing",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": null,
+          "unit": "usage_multiplier",
+          "period": "variable",
+          "kind": "undisclosed",
+          "note": "Más uso que Free"
+        }
+      ],
+      "api_access": {
+        "access": "not_included",
+        "source": "https://proton.me/lumo/api",
+        "notes": "La API propia de Lumo no va incluida en este plan.",
+        "tested": false
+      }
+    },
+    {
+      "id": "lumo-plus",
+      "provider": "Proton",
+      "name": "Lumo Plus",
+      "price": 19.99,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "annual_monthly_equivalent",
+      "tax": "unknown",
+      "features": [
+        "Chat",
+        "Privacy",
+        "Image generation",
+        "Productivity"
+      ],
+      "limits": "Cuota de uso variable; la longitud y archivos alteran consumo. No equivale a tokens mensuales.",
+      "source": "https://proton.me/lumo/pricing",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": 2,
+          "unit": "usage_multiplier",
+          "period": "variable",
+          "kind": "relative",
+          "note": "2× Basic"
+        }
+      ],
+      "api_access": {
+        "access": "not_included",
+        "source": "https://proton.me/lumo/api",
+        "notes": "La API propia de Lumo no va incluida en este plan.",
+        "tested": false
+      }
+    },
+    {
+      "id": "lumo-ultra",
+      "provider": "Proton",
+      "name": "Lumo Ultra",
+      "price": 39.99,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "annual_monthly_equivalent",
+      "tax": "unknown",
+      "features": [
+        "Chat",
+        "Privacy",
+        "Image generation",
+        "Productivity",
+        "Coding"
+      ],
+      "limits": "Cuota de uso variable; la longitud y archivos alteran consumo. No equivale a tokens mensuales.",
+      "source": "https://proton.me/lumo/pricing",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": 5,
+          "unit": "usage_multiplier",
+          "period": "variable",
+          "kind": "relative",
+          "note": "5× Plus"
+        },
+        {
+          "amount": 50,
+          "unit": "USD_api_credit",
+          "period": "month",
+          "kind": "exact",
+          "note": ""
+        }
+      ],
+      "api_access": {
+        "access": "included_credit",
+        "source": "https://proton.me/lumo/api",
+        "notes": "50 USD/mes de API; compatible con OpenAI.",
+        "tested": false
+      }
+    },
+    {
+      "id": "minimax-m-go",
+      "provider": "MiniMax",
+      "name": "M Plan Go",
+      "price": 22,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "unknown",
+      "features": [
+        "Chat",
+        "Coding",
+        "Image generation",
+        "Text to speech",
+        "Research",
+        "Multimodal input"
+      ],
+      "limits": "M Plan vigente consultado, cifra absoluta de tokens no publicada en la página revisada.",
+      "source": "https://www.minimax.io/m-plan",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": null,
+          "unit": "usage_multiplier",
+          "period": "variable",
+          "kind": "undisclosed",
+          "note": "Más uso; cuantía absoluta no verificada"
+        }
+      ],
+      "api_access": {
+        "access": "included_quota",
+        "source": "https://platform.minimax.io/",
+        "notes": "Clave de API para agentes y herramientas de código; restricciones y cuotas por modelo.",
+        "tested": false
+      }
+    },
+    {
+      "id": "minimax-m-explore",
+      "provider": "MiniMax",
+      "name": "M Plan Explore",
+      "price": 55,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "unknown",
+      "features": [
+        "Chat",
+        "Coding",
+        "Image generation",
+        "Text to speech",
+        "Research",
+        "Multimodal input",
+        "Video generation"
+      ],
+      "limits": "M Plan vigente consultado, cifra absoluta de tokens no publicada en la página revisada.",
+      "source": "https://www.minimax.io/m-plan",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": 3,
+          "unit": "usage_multiplier",
+          "period": "variable",
+          "kind": "relative",
+          "note": "3× Go"
+        }
+      ],
+      "api_access": {
+        "access": "included_quota",
+        "source": "https://platform.minimax.io/",
+        "notes": "Clave de API para agentes y herramientas de código; restricciones y cuotas por modelo.",
+        "tested": false
+      }
+    },
+    {
+      "id": "runway-free",
+      "provider": "Runway",
+      "name": "Runway Free",
+      "price": 0,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "unknown",
+      "features": [
+        "Image generation",
+        "Video generation",
+        "Text to speech"
+      ],
+      "limits": "Créditos de generación; disponibilidad por herramienta y plan. Free recibe depósito único.",
+      "source": "https://help.runwayml.com/hc/en-us/articles/15124877443219-How-do-credits-work",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": 125,
+          "unit": "runway_credit",
+          "period": "one_time",
+          "kind": "exact",
+          "note": ""
+        }
+      ],
+      "api_access": {
+        "access": "unknown",
+        "source": "https://docs.dev.runwayml.com/",
+        "notes": "API para desarrolladores documentada, no se ha verificado que comparta los créditos de la web.",
+        "tested": false
+      },
+      "price_source": "https://app.runwayml.com/home?plan=standard"
+    },
+    {
+      "id": "runway-standard",
+      "provider": "Runway",
+      "name": "Runway Standard",
+      "price": 15,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "unknown",
+      "features": [
+        "Image generation",
+        "Video generation",
+        "Text to speech"
+      ],
+      "limits": "Créditos de generación; disponibilidad por herramienta y plan. Free recibe depósito único.",
+      "source": "https://help.runwayml.com/hc/en-us/articles/15124877443219-How-do-credits-work",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": 625,
+          "unit": "runway_credit",
+          "period": "month",
+          "kind": "exact",
+          "note": ""
+        }
+      ],
+      "api_access": {
+        "access": "unknown",
+        "source": "https://docs.dev.runwayml.com/",
+        "notes": "API para desarrolladores documentada, no se ha verificado que comparta los créditos de la web.",
+        "tested": false
+      },
+      "price_source": "https://app.runwayml.com/home?plan=standard"
+    },
+    {
+      "id": "runway-pro",
+      "provider": "Runway",
+      "name": "Runway Pro",
+      "price": 35,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "unknown",
+      "features": [
+        "Image generation",
+        "Video generation",
+        "Text to speech"
+      ],
+      "limits": "Créditos de generación; disponibilidad por herramienta y plan. Free recibe depósito único.",
+      "source": "https://help.runwayml.com/hc/en-us/articles/15124877443219-How-do-credits-work",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": 2250,
+          "unit": "runway_credit",
+          "period": "month",
+          "kind": "exact",
+          "note": ""
+        }
+      ],
+      "api_access": {
+        "access": "unknown",
+        "source": "https://docs.dev.runwayml.com/",
+        "notes": "API para desarrolladores documentada, no se ha verificado que comparta los créditos de la web.",
+        "tested": false
+      },
+      "price_source": "https://app.runwayml.com/home?plan=standard"
+    },
+    {
+      "id": "runway-max",
+      "provider": "Runway",
+      "name": "Runway Max",
+      "price": 95,
+      "currency": "USD",
+      "market": "US reference",
+      "billing": "monthly",
+      "tax": "unknown",
+      "features": [
+        "Image generation",
+        "Video generation",
+        "Text to speech"
+      ],
+      "limits": "Créditos de generación; disponibilidad por herramienta y plan. Free recibe depósito único.",
+      "source": "https://help.runwayml.com/hc/en-us/articles/15124877443219-How-do-credits-work",
+      "quality": null,
+      "quotas": [
+        {
+          "amount": 9500,
+          "unit": "runway_credit",
+          "period": "month",
+          "kind": "exact",
+          "note": ""
+        }
+      ],
+      "api_access": {
+        "access": "unknown",
+        "source": "https://docs.dev.runwayml.com/",
+        "notes": "API para desarrolladores documentada, no se ha verificado que comparta los créditos de la web.",
+        "tested": false
+      },
+      "price_source": "https://app.runwayml.com/home?plan=standard"
+    }
+  ],
+  "api_rates": [
+    {
+      "provider": "Proton",
+      "product": "Lumo Lite",
+      "modality": "Chat",
+      "unit": "million_input_tokens",
+      "price": 0.25,
+      "currency": "USD",
+      "source": "https://proton.me/lumo/api"
+    },
+    {
+      "provider": "Proton",
+      "product": "Lumo Lite",
+      "modality": "Chat",
+      "unit": "million_cached_input_tokens",
+      "price": 0.03,
+      "currency": "USD",
+      "source": "https://proton.me/lumo/api"
+    },
+    {
+      "provider": "Proton",
+      "product": "Lumo Lite",
+      "modality": "Chat",
+      "unit": "million_output_tokens",
+      "price": 1,
+      "currency": "USD",
+      "source": "https://proton.me/lumo/api"
+    },
+    {
+      "provider": "Proton",
+      "product": "Lumo Max",
+      "modality": "Chat",
+      "unit": "million_input_tokens",
+      "price": 1.5,
+      "currency": "USD",
+      "source": "https://proton.me/lumo/api"
+    },
+    {
+      "provider": "Proton",
+      "product": "Lumo Max",
+      "modality": "Chat",
+      "unit": "million_cached_input_tokens",
+      "price": 0.3,
+      "currency": "USD",
+      "source": "https://proton.me/lumo/api"
+    },
+    {
+      "provider": "Proton",
+      "product": "Lumo Max",
+      "modality": "Chat",
+      "unit": "million_output_tokens",
+      "price": 5,
+      "currency": "USD",
+      "source": "https://proton.me/lumo/api"
+    }
+  ],
+  "consumption_rates": [
+    {
+      "provider": "ElevenLabs",
+      "product": "ElevenCreative",
+      "capability": "Text to speech",
+      "amount": 1,
+      "unit": "character",
+      "credit_unit": "elevencreative_credit",
+      "kind": "exact",
+      "source": "https://elevenlabs.io/pricing",
+      "notes": "Tarifa de referencia publicada para ElevenCreative, verificar modelo y parámetros antes de producir."
+    },
+    {
+      "provider": "ElevenLabs",
+      "product": "ElevenCreative",
+      "capability": "Speech to text",
+      "amount": 330,
+      "unit": "audio_minute",
+      "credit_unit": "elevencreative_credit",
+      "kind": "exact",
+      "source": "https://elevenlabs.io/pricing",
+      "notes": "Tarifa de referencia publicada para ElevenCreative, verificar modelo y parámetros antes de producir."
+    },
+    {
+      "provider": "ElevenLabs",
+      "product": "ElevenCreative",
+      "capability": "Music",
+      "amount": 900,
+      "unit": "audio_minute",
+      "credit_unit": "elevencreative_credit",
+      "kind": "estimated",
+      "source": "https://elevenlabs.io/pricing",
+      "notes": "Tarifa de referencia publicada para ElevenCreative, verificar modelo y parámetros antes de producir."
+    },
+    {
+      "provider": "ElevenLabs",
+      "product": "ElevenCreative",
+      "capability": "Sound effects",
+      "amount": 200,
+      "unit": "generation",
+      "credit_unit": "elevencreative_credit",
+      "kind": "exact",
+      "source": "https://elevenlabs.io/pricing",
+      "notes": "Tarifa de referencia publicada para ElevenCreative, verificar modelo y parámetros antes de producir."
+    }
+  ],
+  "watchlist": [
+    {
+      "provider": "Midjourney",
+      "focus": "Image generation",
+      "source": "https://docs.midjourney.com/",
+      "status": "pending_verification"
+    },
+    {
+      "provider": "Kling AI",
+      "focus": "Video generation",
+      "source": "https://klingai.com/",
+      "status": "pending_verification"
+    },
+    {
+      "provider": "Suno",
+      "focus": "Music",
+      "source": "https://suno.com/",
+      "status": "pending_verification"
+    },
+    {
+      "provider": "Udio",
+      "focus": "Music",
+      "source": "https://www.udio.com/",
+      "status": "pending_verification"
+    },
+    {
+      "provider": "Deepgram",
+      "focus": "Speech to text",
+      "source": "https://deepgram.com/pricing",
+      "status": "pending_verification"
+    },
+    {
+      "provider": "fal",
+      "focus": "Image generation / Video generation",
+      "source": "https://fal.ai/docs/documentation/model-apis/pricing",
+      "status": "pending_verification"
+    },
+    {
+      "provider": "HeyGen",
+      "focus": "Avatar",
+      "source": "https://www.heygen.com/",
+      "status": "pending_verification"
+    },
+    {
+      "provider": "Descript",
+      "focus": "Audio editing",
+      "source": "https://www.descript.com/",
+      "status": "pending_verification"
+    },
+    {
+      "provider": "Cursor",
+      "focus": "Coding",
+      "source": "https://cursor.com/",
+      "status": "pending_verification"
+    },
+    {
+      "provider": "Roboflow",
+      "focus": "Computer vision",
+      "source": "https://roboflow.com/",
+      "status": "pending_verification"
+    },
+    {
+      "provider": "Recraft",
+      "focus": "Image generation",
+      "source": "https://www.recraft.ai/",
+      "status": "pending_verification"
+    },
+    {
+      "provider": "Adobe Firefly",
+      "focus": "Image generation / Video generation",
+      "source": "https://www.adobe.com/products/firefly.html",
+      "status": "pending_verification"
+    }
   ]
 }
