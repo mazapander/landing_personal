@@ -30,3 +30,63 @@ Diferenciación: catálogo multimodal, cuota efectiva por producto, cruce con AP
 
 ## Criterios de aceptación
 Carga verificable de cuotas y fuentes; mostrar «no publicada» cuando falte, no cero. Validación de datos y UI, diff de cuotas/API/precios, fuentes por campo y rollback snapshot. Antes de publicación: comprobar tarifas en España, revisión visual, calcular sobre pruebas comparables, aprobar cambios. No activar automatización todavía.
+
+
+## Dirección de producto acordada — 27/12/2026
+
+**Goal:** convertir AI Value Monitor en un observatorio público, visual e interactivo que unifique cuánto cuesta la IA, cuánto trabajo permite hacer y qué capacidades de plataforma incluye, tanto para usuarios sin código como para desarrolladores. Debe resolver decisiones reales: qué contratar, qué usar gratuitamente, qué API integrar y qué infraestructura se puede evitar construir. La web y el análisis editorial semanal son dos salidas del mismo dato versionado.
+
+### Seis vistas, un catálogo
+1. Explorer: búsqueda y filtros por proveedor, producto, modalidad, caso de uso y tipo de acceso. Ficha por producto con comparación lateral de planes, modelos, límites, disponibilidad, fecha y fuente.
+2. Usage Benchmark: capacidad declarada y observada, calidad y coste por tarea útil, por modalidad y perfil; separar resultados de modelo, endpoint, agente y suscripción.
+3. API & Free Tier Explorer: catálogo de endpoints y modelos, cuotas gratuitas y créditos, coste estimado de workloads, límites simultáneos de tráfico y disponibilidad regional. Mostrar si se exige tarjeta, si hay cargos automáticos, vigencia de promociones y permiso de uso comercial, con evidencia.
+4. Capability Map: matriz comparativa de funciones integradas, con ruta de acceso (web, cliente, CLI, SDK/API), nivel de gestión y requisitos. Permite distinguir una función de chat de una infraestructura gestionada y mostrar qué componentes se puede evitar operar.
+5. Stack Builder: presupuesto mensual local, necesidades, volumen, región, privacidad y nivel técnico; recomendar combinaciones por cobertura, coste y capacidad verificable. Mostrar huecos y alternativas, explicar cada recomendación y no inventar rankings.
+6. Market Tracker / Experiments: cambios de producto, precios, cuota, API, capacidades y modelos; fichas y análisis reproducibles, histórico y enlaces compartibles. 
+
+### Capacidades de plataforma: más allá de modalidades y modelos
+Taxonomía extensible con categorías: conversación/documentos/proyectos, RAG y búsqueda semántica gestionada, ingestión de documentos y almacenamiento vectorial, embeddings/reranking, búsqueda web/grounding, research con citas, conectores/sincronización, MCP, llamadas a funciones y acciones, agentes y orquestación, ejecución de código/shell, navegador/computer use, procesamiento asíncrono y batch, programación de tareas, observabilidad, deployment y colaboración; además de texto, imagen, vídeo, voz, transcripción, música y visión. Una capacidad es específica de producto, plan, región y superficie; los estados son disponible, restringida, preview, no disponible confirmado, desconocido o retirada. No asumir equivalencia por compartir etiqueta.
+
+Para cada capacidad registrar:
+- Qué hace y qué no hace, ejemplos, modalidad y producto/modelo compatible; canales de acceso web/API/CLI/SDK, estado y plan requerido.
+- Gestión: nativa gestionada, integración externa, SDK que exige implementación, o autogestionada. Requisitos: credenciales, conectores, código, almacenamiento, servidores, permisos, habilidades técnicas; componentes que sustituye y limitaciones.
+- Precio adicional y cuota asociada, política de datos, persistencia, retención y condiciones verificadas. Diferenciar adjuntar archivos y contexto de conversación de retrieval/indexación persistente; una función de agente interactiva no equivale a runtime de agentes invocable mediante API.
+- Evidencia oficial por campo, fecha, vigencia y estado de prueba. Registrar modalidad de prueba, tiempo hasta primer resultado, pasos y dependencias, coste completo, éxito, límites y artefacto reproducible. Una afirmación de marketing no acredita rendimiento.
+
+### API y gratuidad como entidades propias
+Separar proveedor, producto, plan de consumo, modelo/version, endpoint y canal de facturación. Tablas lógicas: provider, product, plan, model, api_endpoint, entitlement, capability, capability_availability, quota, price_component, evidence, observation, benchmark_run, snapshot/change_event. Los IDs y relaciones deben soportar múltiples distribuidores de un modelo y versiones sin duplicar plan ni sumar saldos compartidos. Cada dato mutable tiene fuente/fecha de consulta/vigencia/región y estado documentado/estimado/observado/desconocido. Un valor desconocido es null.
+
+- Free tier: recurring_free, trial_credit, included_paid_plan, paid_only, unknown. No tratar prueba inicial como gratuidad recurrente ni API separada como cuota incluida. Guardar límites por unidad y ventana (RPM/RPD, TPM/TPD, input/output, concurrencia, tokens, créditos, segundos, almacenamiento), ámbito (modelo, cuenta, proyecto, organización, compartida), reinicio, rollover, condiciones, región, fecha de expiración. Si el proveedor no publica cifras exactas, indicar dónde se consultan y mostrar sin garantía; no extrapolar límites máximos de minuto a un mes.
+- Componentes de coste: input/output/cache/razonamiento, herramientas, búsquedas, almacenamiento por GB-día, indexing/embeddings, sandbox por tiempo, transferencia y exceso. Simular workload con unidades compatibles y considerar límites simultáneos, fallos y reintentos. Mostrar moneda original, IVA/compromiso y precio ES cuando esté verificado. Estimación de capacidad = mínimo de los límites aplicables al workload y saldo disponible, con hipótesis visibles; si faltan límites no inventar máximo.
+- Caso RAG: comparar coste de indexar y consultar 100/1.000 documentos (tamaño definido), almacenamiento, consultas y actualización; precisión de recuperación y respuesta con citas; tiempo de implementación y mantenimiento. Caso agente: leer CSV, ejecutar SQL/código, hacer llamadas controladas y generar informe con resultado verificable; comparar herramientas nativas frente a build propio, tiempo y coste de extremo a extremo. Datos públicos/sintéticos, sin secretos ni datos del trabajo.
+
+### Registro inicial de fuentes y prioridad de ingesta
+Todas son referencias para adaptadores/validación, no una afirmación de integración ya probada. Preferir API documentada, feed o docs oficiales. Para datos externos de benchmark comprobar licencia y derechos de redistribución, conservar versión, identificador y enlace; no copiar agregados sin permiso.
+| Fuente | Entidad a actualizar | Prioridad |
+|---|---|---|
+| https://platform.openai.com/pricing/ | Tarifas API por modelo y herramienta, File Search, almacenamiento, ejecución y búsqueda | P0 |
+| https://help.openai.com/en/articles/10169521-projects-in-chatgpt y https://help.openai.com/en/articles/11487775-connectors-in-chatgpt | Capacidades de producto y conectores; condiciones por plan | P0 |
+| https://chatgpt.com/codex/pricing/ | Cuotas estimadas de Codex por modelo (no mensuales garantizadas) | P0 |
+| https://ai.google.dev/gemini-api/docs/pricing y https://ai.google.dev/gemini-api/docs/rate-limits y https://ai.google.dev/gemini-api/docs/file-search | Tarifario, elegibilidad gratuita, límites y RAG gestionado; verificar tablas oficiales vigentes | P0 |
+| https://platform.claude.com/docs/en/about-claude/pricing y https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work | Modelos, API, coste herramientas, límites de consumo | P0 |
+| https://openrouter.ai/docs/quickstart y https://openrouter.ai/pricing | Catálogo modelos/endpoint, precio y límites free; no confundir con oferta directa | P0 |
+| https://console.groq.com/docs/rate-limits y https://console.groq.com/docs/models | Cuotas según modelo/tier y capacidades API; confirmar límites de cuenta | P0 |
+| https://huggingface.co/docs/inference-providers/main/pricing | Créditos y precios; ejemplo de control de vigencia: docs antiguas pueden discrepar de main | P1 |
+| https://artificialanalysis.ai/data-api, https://www.tbench.ai/ y https://arena.ai/ | Benchmarks por modelo/agent/modalidad y coste de tarea, sujeto a licencias | P1 |
+| fal, Together, Fireworks, Mistral, DeepSeek, MiniMax, ElevenLabs, Cloudflare Workers AI, Replicate, Jina, Cohere, Voyage, Runway, Dreamina, Recraft, Roboflow, Cursor, Perplexity y Proton | Ampliación por API, multimodal, developer tools, RAG y agentes. Verificar fuentes por proveedor antes de publicar | P1 |
+
+### Arquitectura y entregables
+Labs es dueño de ingesta, normalización, observaciones y export; landing consume un único snapshot aprobado y no mantiene precios manualmente de forma independiente. PostgreSQL para histórico, n8n orquesta: registro de fuentes -> extracción incremental -> validación de evidencia/unidad -> diff -> candidatos -> revisión -> export versionado -> PR de landing. Diferenciar errores de fuente y cambios reales; preservar último valor y fecha comprobados. Reutilizar workflows existentes cuando se verifiquen sus contratos; no activar ni adquirir servicios todavía. Las mediciones propias se ejecutan con presupuesto explícito, suite versionada y sin forzar límites de plataformas de consumo.
+
+Orden de implementación:
+- P0: corregir filtro que afecta a tarjetas API; contrato de datos y fuentes por campo; comparador lateral, filtros por producto/plan/capacidad/superficie; primer catálogo API & Free Tier con fuentes prioritarias; matriz básica de capacidades nativas de principales proveedores; estado de cobertura visible.
+- P1: histórico y export automático, 30–40 proveedores y 100 planes como objetivo de cobertura no publicación ciega; benchmarks externos utilizables, simulador de workload y Stack Builder con restricciones; fichas públicas indexables solo cuando aporten datos suficientes.
+- P2: suites propias de RAG, agentes y programación/análisis, ampliar audio/visión/vídeo, contribuciones voluntarias agregadas con consentimiento y sin credenciales ni prompts; comparación entre arquitectura gestionada y local.
+
+### Una salida editorial semanal
+n8n prepara un informe de cambios reales y uno o varios análisis de producto por semana; seleccionar por novedad, utilidad, evidencia y cobertura. Una ficha de producto debe responder qué hace, para quién, cómo probarlo, plan gratuito/API (cuotas/condiciones), modalidades, capacidades nativas, alternativas, coste de escenario, límites, fuentes y fecha; separar lo probado de lo documentado. La pieza de LinkedIn dirige a una ficha o comparativa interactiva en anderdata.es, sin repetir texto comercial ni inventar resultados. Preparar lote para aprobación humana; no publicar aún. Posibles primeras piezas: RAG gestionado vs montar pgvector, API gratis para un flujo n8n, agente de análisis de datos con herramientas nativas vs implementación propia, coste real de 100 transcripciones o imágenes. Métricas Umami: visitas recurrentes, uso de filtros/compare/stack, clic en fuentes y entrada desde LinkedIn (sin capturar datos privados del cálculo); medir resultados antes de monetizar. 
+
+### Exit criteria del siguiente hito
+- Un usuario puede identificar qué herramienta/plan le sirve, qué puede usar sin pagar, si tiene API y qué tiene que montar por su cuenta; comparar al menos dos opciones de la misma categoría y entender las diferencias.
+- Toda cifra visible tiene unidad, ventana, canal de facturación, fecha y fuente; ejemplos y mediciones claramente rotulados. Sin ranking si falta evidencia comparable.
+- Primeras fichas de OpenAI, Google, Anthropic, Groq y OpenRouter con evidencia de API/free/capacidades, o estados desconocidos explícitos. Ingesta y export reproducibles, revisados, tests de filtros/contador y validación de esquema. Publicación de borrador de análisis semanal generado a partir de los datos, sin envío automático.
